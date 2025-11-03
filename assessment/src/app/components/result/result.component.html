@@ -1,0 +1,51 @@
+<div class="result-container" *ngIf="result">
+  <h2>Over All Performance</h2>
+
+  <div class="performance-summary">
+    <div class="summary-card purple">
+      <i class="fas fa-medal"></i>
+      <p><strong>Score:</strong> {{ score }} / {{ totalQuestions }}</p>
+    </div>
+    <div class="summary-card blue">
+      <i class="fas fa-clipboard-check"></i>
+      <p><strong>Attempted:</strong> {{ attemptedCount }} / {{ totalQuestions }}</p>
+    </div>
+    <div class="summary-card green">
+      <i class="fas fa-check-circle"></i>
+      <p><strong>Accuracy:</strong> {{ accuracy }}%</p>
+    </div>
+    <div class="summary-card orange">
+      <i class="fas fa-percentage"></i>
+      <p><strong>Percentage:</strong> {{ percentage }}%</p>
+    </div>
+  </div>
+
+  <!-- <p><strong>Skill:</strong> {{ result.skill?.name }}</p> -->
+  <p><strong>Submitted At:</strong> {{ result.submittedAt | date:'medium' }}</p>
+
+  <div *ngFor="let answer of result.answers" class="answer-card">
+    <h3>Q: {{ answer.question?.questionText }}</h3>
+
+    <div class="options">
+      <p *ngFor="let opt of answer.question?.options"
+         [ngClass]="{'correct-option': opt.isCorrect}">
+        {{ opt.optionText }}
+      </p>
+    </div>
+
+    <p><strong>Your Answer:</strong> {{ answer.selectedOption?.optionText || 'Unattempted' }}</p>
+
+    <p>
+      <strong>Correct:</strong>
+      <span [ngClass]="{'correct': answer.isCorrect, 'incorrect': !answer.isCorrect}">
+        {{ answer.selectedOption ? (answer.isCorrect ? 'Yes' : 'No') : 'Unattempted' }}
+      </span>
+    </p>
+    <p><strong>Explanation:</strong> {{ answer.question?.explanation }}</p>
+  </div>
+
+  <div class="button-group">
+    <button class="primary-button" (click)="NewSkillTest()">New Skill Test</button>
+    <button class="secondary-button" (click)="goToLogin()">Logout</button>
+  </div>
+</div>

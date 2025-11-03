@@ -1,0 +1,39 @@
+<div class="register-page">
+  <div class="form-container">
+    <div class="form-wrapper">
+      
+      <h2>Login</h2>
+
+      <form (ngSubmit)="login()" #loginForm="ngForm">
+        <label for="username">Username <span class="required">*</span></label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          required
+          [(ngModel)]="username"
+          placeholder="Enter your username"
+        />
+
+        <label for="password">Password <span class="required">*</span></label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          required
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+        />
+
+        <button type="submit">Login</button>
+
+        <p class="error" *ngIf="error">{{ error }}</p>
+      </form>
+
+      <div class="login-prompt">
+        Don't have an account?
+        <a routerLink="/register" class="login-link">Register</a>
+      </div>
+    </div>
+  </div>
+</div>

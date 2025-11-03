@@ -1,0 +1,65 @@
+<div class="home-container">
+  <header class="home-header">
+    <div class="logo-section">
+      <span class="logo-text">CodeSphere</span>
+    </div>
+
+    <div class="header-buttons">
+      <button class="secondary-button" (click)="goToAdminHome()">Home</button>
+      <button class="secondary-button" (click)="goToLogin()">Logout</button>
+    </div>
+  </header>
+
+<div class="admin-container">
+  <h2>Add Question</h2>
+
+  <!-- Skill Dropdown -->
+  <select [(ngModel)]="selectedSkillId" name="skill" required>
+    <option [value]="0" disabled>Select Skill</option>
+    <option *ngFor="let skill of skills" [value]="skill.id">{{ skill.name }}</option>
+  </select>
+
+  
+<select [(ngModel)]="complexity" name="complexity" required>
+  <option [value]="0">Basic</option>
+  <option [value]="1">Intermediate</option>
+  <option [value]="2">Advanced</option>
+</select>
+
+
+  <!-- Question Text -->
+  <input
+    type="text"
+    [(ngModel)]="questionText"
+    name="questionText"
+    placeholder="Enter question"
+    required
+  />
+
+  <!-- Explanation -->
+  <textarea
+    [(ngModel)]="explanation"
+    name="explanation"
+    placeholder="Enter explanation"
+    rows="3"
+  ></textarea>
+
+  <!-- Options -->
+  <div *ngFor="let option of options; let i = index">
+    <input
+      type="text"
+      [(ngModel)]="option.optionText"
+      name="optionText{{ i }}"
+      placeholder="Option {{ i + 1 }}"
+      required
+    />
+    <label>
+      <input type="checkbox" [(ngModel)]="option.isCorrect" name="isCorrect{{ i }}" />
+      Correct
+    </label>
+  </div>
+
+  <!-- Submit Button -->
+  <button (click)="addQuestion()">Add Question</button>
+  <p class="message">{{ message }}</p>
+</div>

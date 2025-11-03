@@ -1,0 +1,14 @@
+<div class="option-block" *ngFor="let option of options; let i = index">
+  <ng-container *ngIf="option.optionText && option.optionText.trim() !== ''">
+    <label [class.selected]="selectedOptionId === option.id">
+      <input
+        type="radio"
+        [name]="'question-' + questionId"
+        [value]="option.id"
+        (change)="onSelect(option.id)"
+        [checked]="selectedOptionId === option.id"
+      />
+      <strong>{{ 'ABCD'[i] }}.</strong> {{ option.optionText }}
+    </label>
+  </ng-container>
+</div>

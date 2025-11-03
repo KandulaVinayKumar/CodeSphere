@@ -1,0 +1,54 @@
+
+
+
+<div class="test-layout" *ngIf="questions.length > 0">
+  <div class="main-content">
+
+    <!-- Progress Bar and Timer -->
+    <div class="timer-bar">
+      <h2>Test - {{ questions.length }} Questions</h2>
+      <p class="timer">Time Left: {{ formatTime(timeLeft) }}</p>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="getProgress()"></div>
+      </div>
+    </div>
+
+    <!-- Question Header with Live Timer -->
+    <app-question-header
+      [questionNumber]="currentQuestionIndex + 1"
+      [maxMark]="1"
+      [negativeMark]="0"
+      [timeLeftFormatted]="formatTime(timeLeft)">
+    </app-question-header>
+
+    <!-- Question Text -->
+    <p class="question-text">{{ questions[currentQuestionIndex].questionText }}</p>
+
+    <!-- Options -->
+    <app-question-options
+      [options]="questions[currentQuestionIndex].options"
+      [questionId]="questions[currentQuestionIndex].id"
+      [selectedOptionId]="selectedOptions[questions[currentQuestionIndex].id]"
+      (optionSelected)="selectOption(questions[currentQuestionIndex].id, $event)">
+    </app-question-options>
+
+    <!-- Warning Message -->
+    <div *ngIf="showWarning" class="warning">
+      ⏰ Only 5 minutes left! Please review and submit your answers.
+    </div>
+
+    <!-- Footer Buttons -->
+    <div class="footer">
+      <button (click)="goToPrevious()" [disabled]="currentQuestionIndex === 0">Previous</button>
+      <button (click)="clearResponse()">Clear Response</button>
+      <button (click)="goToNext()" [disabled]="currentQuestionIndex === questions.length - 1">Next</button>
+      <button class="submit-btn" (click)="submitTest()">Submit Test</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+

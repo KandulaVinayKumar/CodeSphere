@@ -1,0 +1,143 @@
+/* Reset and base styles */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #e6ebef;
+}
+
+/* Header */
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #ddd;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+}
+
+.logo-text {
+  font-size: 28px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.secondary-button {
+  padding: 8px 14px;
+  font-size: 14px;
+  background-color: #007bff;
+  color:white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.secondary-button:hover {
+  background-color: #bdc3c7;
+}
+
+/* Main Content */
+.main-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 80px;
+  background-color: white;
+  flex-wrap: wrap;
+}
+
+.text-section {
+  max-width: 500px;
+  margin-top: -10px;
+}
+
+.main-heading {
+  font-size: 32px;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.sub-heading {
+  font-size: 18px;
+  color: #555;
+  font-style: italic;
+  margin-bottom: 30px;
+}
+
+/* Admin Form */
+.admin-container {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 30px;
+  /* border: 1px solid #ccc; */
+  border-radius: 8px;
+  background-color: white;
+  
+}
+
+.admin-container form {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-container input {
+  margin-bottom: 15px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+.admin-container button {
+  padding: 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.admin-container .message {
+  text-align: center;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* Image Section */
+.image-section img {
+  max-width: 500px;
+  height: auto;
+  border-radius: 12px;
+  margin-top: -20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+  }
+
+  .text-section {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .image-section img {
+    max-width: 80%;
+  }
+}

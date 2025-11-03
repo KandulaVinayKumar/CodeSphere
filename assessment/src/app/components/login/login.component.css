@@ -1,0 +1,105 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.register-page {
+  font-family: 'Segoe UI', sans-serif;
+  background: url('/assets/images/ULR.jpg') no-repeat center center fixed;
+  background-size: cover;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 350px;
+}
+
+.form-container {
+  background: transparent;
+  padding: 5px 15px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.form-wrapper {
+  width: 100%;
+  max-width: 450px;
+}
+
+form input,
+form select {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  box-sizing: border-box;
+}
+
+form button,
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #0077b6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+}
+
+form button:hover,
+.login-btn:hover {
+  background-color: #023e8a;
+}
+
+.error {
+  color: #d00000;
+  margin-top: 10px;
+}
+
+.success {
+  color: #007f5f;
+  margin-top: 10px;
+}
+
+.login-prompt {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #333;
+}
+
+.login-link {
+  color: #0077b6;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+}
+
+form label {
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: block;
+  color: #333;
+}
+
+.required {
+  color: red;
+  font-weight: bold;
+}

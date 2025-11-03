@@ -1,0 +1,6 @@
+@AssessmentPortal_HostAddress = http://localhost:5004
+
+GET {{AssessmentPortal_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

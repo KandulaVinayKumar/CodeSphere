@@ -1,0 +1,37 @@
+<div class="home-container">
+  <header class="home-header">
+    <div class="logo-section">
+      <span class="logo-text">CodeSphere</span>
+    </div>
+
+    <div class="header-buttons">
+      <button class="secondary-button" (click)="goToAdminHome()">Home</button>
+      <button class="secondary-button" (click)="goToLogin()">Logout</button>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <div class="text-section">
+      <h1 class="main-heading">Welcome to CodeSphere</h1>
+      <h3 class="sub-heading">"Every line of code you write is a step toward mastery."</h3>
+
+      <div class="admin-container">
+        <form (ngSubmit)="addSkill()">
+          <input
+            type="text"
+            [(ngModel)]="skillName"
+            name="skillName"
+            placeholder="Enter skill name"
+            required
+          />
+          <button type="submit">Add Skill</button>
+        </form>
+        <p class="message">{{ message }}</p>
+      </div>
+    </div>
+
+    <div class="image-section">
+    <img src="assets/images/SkillTest3.jpg" alt="Codee"/>
+    </div>
+  </div>
+</div>
